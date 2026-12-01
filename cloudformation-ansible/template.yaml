@@ -1,0 +1,135 @@
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Infrastructure for WordPress research experiment
+
+Parameters:
+  AmiId:
+    Type: AWS::EC2::Image::Id
+    Default: ami-0fa5967347d08d2df
+
+  InstanceType:
+    Type: String
+    Default: t2.micro
+    AllowedValues:
+      - t2.micro
+
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Default: vockey
+
+  SSHAllowedCidr:
+    Type: String
+    Description: Current public IPv4 address in CIDR notation
+
+Resources:
+  ResearchVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: 10.20.0.0/16
+      EnableDnsSupport: true
+      EnableDnsHostnames: true
+      Tags:
+        - Key: Name
+          Value: TA-Final-VPC
+        - Key: Environment
+          Value: Research
+
+  PublicSubnet:
+    Type: AWS::EC2::Subnet
+    Properties:
+      VpcId: !Ref ResearchVPC
+      CidrBlock: 10.20.1.0/24
+      AvailabilityZone: us-east-1a
+      MapPublicIpOnLaunch: true
+      Tags:
+        - Key: Name
+          Value: TA-Final-Public-Subnet
+        - Key: Environment
+          Value: Research
+
+  ResearchInternetGateway:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: TA-Final-IGW
+        - Key: Environment
+          Value: Research
+
+  AttachInternetGateway:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      VpcId: !Ref ResearchVPC
+      InternetGatewayId: !Ref ResearchInternetGateway
+
+  PublicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref ResearchVPC
+      Tags:
+        - Key: Name
+          Value: TA-Final-Public-RT
+        - Key: Environment
+          Value: Research
+
+  DefaultInternetRoute:
+    Type: AWS::EC2::Route
+    DependsOn: AttachInternetGateway
+    Properties:
+      RouteTableId: !Ref PublicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref ResearchInternetGateway
+
+  PublicSubnetRouteAssociation:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      SubnetId: !Ref PublicSubnet
+      RouteTableId: !Ref PublicRouteTable
+
+  WordPressSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Security group for WordPress research
+      VpcId: !Ref ResearchVPC
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: !Ref SSHAllowedCidr
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+      SecurityGroupEgress:
+        - IpProtocol: -1
+          CidrIp: 0.0.0.0/0
+      Tags:
+        - Key: Name
+          Value: TA-Final-WordPress-SG
+        - Key: Environment
+          Value: Research
+
+  WordPressInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref AmiId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SubnetId: !Ref PublicSubnet
+      SecurityGroupIds:
+        - !Ref WordPressSecurityGroup
+      Tags:
+        - Key: Name
+          Value: TA-Final-WordPress
+        - Key: Environment
+          Value: Research
+
+Outputs:
+  InstanceId:
+    Value: !Ref WordPressInstance
+
+  PublicIp:
+    Value: !GetAtt WordPressInstance.PublicIp
+
+  PublicDns:
+    Value: !GetAtt WordPressInstance.PublicDnsName

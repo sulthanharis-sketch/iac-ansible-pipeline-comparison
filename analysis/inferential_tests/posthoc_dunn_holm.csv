@@ -1,0 +1,7 @@
+metric,group_a,group_b,p_raw,p_holm,decision,omnibus_holm_pass
+Apply Time,CloudFormation,Terraform,1.3406952839784233e-15,2.6813905679568466e-15,Signifikan,True
+Apply Time,CloudFormation,OpenTofu,3.587839008345747e-18,1.076351702503724e-17,Signifikan,True
+Apply Time,Terraform,OpenTofu,0.48370567248138885,0.48370567248138885,Tidak signifikan,True
+Total Provisioning Time,CloudFormation,Terraform,0.01423662674975891,0.03956305595838795,Signifikan,False
+Total Provisioning Time,CloudFormation,OpenTofu,0.01318768531946265,0.03956305595838795,Signifikan,False
+Total Provisioning Time,Terraform,OpenTofu,0.9781219747892881,0.9781219747892881,Tidak signifikan,False

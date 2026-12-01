@@ -1,0 +1,14 @@
+metric,group_a,group_b,cliffs_delta,magnitude
+Plan Time,Terraform,OpenTofu,-0.016019935920256318,Negligible
+Apply Time,CloudFormation,Terraform,0.9131363474546101,Large
+Apply Time,CloudFormation,OpenTofu,0.963688145247419,Large
+Apply Time,Terraform,OpenTofu,0.09291562833748665,Negligible
+Ansible Time,CloudFormation,Terraform,-0.044499822000711994,Negligible
+Ansible Time,CloudFormation,OpenTofu,-0.05233179067283731,Negligible
+Ansible Time,Terraform,OpenTofu,-0.017443930224279102,Negligible
+Total Provisioning Time,CloudFormation,Terraform,0.2666429334282663,Small
+Total Provisioning Time,CloudFormation,OpenTofu,0.28800284798860804,Small
+Total Provisioning Time,Terraform,OpenTofu,-0.006051975792096832,Negligible
+Destroy Time,CloudFormation,Terraform,-0.018867924528301886,Negligible
+Destroy Time,CloudFormation,OpenTofu,0.05695977216091136,Negligible
+Destroy Time,Terraform,OpenTofu,-0.011035955856176576,Negligible

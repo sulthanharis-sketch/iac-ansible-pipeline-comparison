@@ -1,0 +1,4 @@
+indicator,total,available,unavailable,mean,median,std_dev,minimum,maximum
+DNS Lookup (ms),159,159,0,70.13025157232705,39.52,67.55890118296949,16.7,332.03
+ICMP Ping (ms),159,0,159,,,,,
+SSH Wait (s),159,159,0,6.216647798742139,4.272,3.9299223301152906,2.92,37.331

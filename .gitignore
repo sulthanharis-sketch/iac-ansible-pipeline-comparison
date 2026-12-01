@@ -1,0 +1,53 @@
+# Credentials and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+.aws/
+.ssh/
+credentials
+credentials.json
+
+# Terraform and OpenTofu
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.tfrc
+.terraformrc
+provider-mirror/
+terraform-provider-mirror/
+crash.log
+
+# Generated experiment files
+**/workspaces/
+**/iac_workspaces/
+**/inventories/
+**/inventory.ini
+**/integration_tests/
+**/retry_archive/
+**/ssh_diagnostic/
+**/backup*/
+*.bak
+*.backup
+*.log
+*.zip
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

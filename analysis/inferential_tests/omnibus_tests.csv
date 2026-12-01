@@ -1,0 +1,6 @@
+metric,test,n,statistic,df,p_value,effect_type,effect_size,p_holm,decision_raw,decision_holm
+Plan Time,Mann-Whitney U,106,1382.0,,0.8894415427078853,Rank-biserial r,-0.0160199359202563,1.0,Tidak signifikan,Tidak signifikan
+Apply Time,Kruskal-Wallis,159,93.25296299026176,2.0,5.6282888278836286e-21,Eta-squared H,0.5849548909632164,2.814144413941814e-20,Signifikan,Signifikan
+Ansible Time,Kruskal-Wallis,159,0.26294054823779334,2.0,0.8768053385616605,Eta-squared H,0.0,1.0,Tidak signifikan,Tidak signifikan
+Total Provisioning Time,Kruskal-Wallis,159,8.102046991812017,2.0,0.01740455203261546,Eta-squared H,0.03911568584494883,0.06961820813046184,Signifikan,Tidak signifikan
+Destroy Time,Kruskal-Wallis,159,0.06357699059481177,2.0,0.9687114474400306,Eta-squared H,0.0,1.0,Tidak signifikan,Tidak signifikan

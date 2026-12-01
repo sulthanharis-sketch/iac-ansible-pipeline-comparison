@@ -1,0 +1,5 @@
+software,recorded_version,count
+php_version,8.3.6,159
+nginx_version,1.24.0,159
+mariadb_version,15.1,159
+wordpress_version,7.1.4,159

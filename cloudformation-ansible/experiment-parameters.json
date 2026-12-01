@@ -1,0 +1,18 @@
+[
+  {
+    "ParameterKey": "AmiId",
+    "ParameterValue": "ami-0fa5967347d08d2df"
+  },
+  {
+    "ParameterKey": "InstanceType",
+    "ParameterValue": "t2.micro"
+  },
+  {
+    "ParameterKey": "KeyName",
+    "ParameterValue": "vockey"
+  },
+  {
+    "ParameterKey": "SSHAllowedCidr",
+    "ParameterValue": "0.0.0.0/0"
+  }
+]

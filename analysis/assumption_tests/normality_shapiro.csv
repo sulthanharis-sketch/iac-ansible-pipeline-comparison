@@ -1,0 +1,15 @@
+metric,pipeline,n,shapiro_w,p_value,decision
+Plan Time,Terraform,53,0.18079004610421626,1.2645860093840793e-15,Tidak normal
+Plan Time,OpenTofu,53,0.7887105220742769,2.6889944851239145e-07,Tidak normal
+Apply Time,CloudFormation,53,0.3238558892027161,3.155733580348762e-14,Tidak normal
+Apply Time,Terraform,53,0.2838461660933049,1.2251460013133632e-14,Tidak normal
+Apply Time,OpenTofu,53,0.685313330408038,2.24895072726858e-09,Tidak normal
+Ansible Time,CloudFormation,53,0.5593247003649342,2.2691622538322933e-11,Tidak normal
+Ansible Time,Terraform,53,0.6327327974407648,2.906756524350581e-10,Tidak normal
+Ansible Time,OpenTofu,53,0.3990552362200211,2.097049679670949e-13,Tidak normal
+Total Provisioning Time,CloudFormation,53,0.5796806375449503,4.4620083972055054e-11,Tidak normal
+Total Provisioning Time,Terraform,53,0.6610598223423241,8.526854498771102e-10,Tidak normal
+Total Provisioning Time,OpenTofu,53,0.40093136970788174,2.2031906730432445e-13,Tidak normal
+Destroy Time,CloudFormation,53,0.7336125434523434,1.812741200930478e-08,Tidak normal
+Destroy Time,Terraform,53,0.4855029366680049,2.3100760777382723e-12,Tidak normal
+Destroy Time,OpenTofu,53,0.904130491585536,0.0004480985167567696,Tidak normal

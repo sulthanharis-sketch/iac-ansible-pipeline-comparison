@@ -1,0 +1,6 @@
+metric,groups,normality,homogeneity,recommended_test,posthoc_if_significant
+Plan Time,2,Tidak normal,Homogen,Mann-Whitney U,Tidak diperlukan
+Apply Time,3,Tidak normal,Homogen,Kruskal-Wallis,Dunn + Holm
+Ansible Time,3,Tidak normal,Homogen,Kruskal-Wallis,Dunn + Holm
+Total Provisioning Time,3,Tidak normal,Homogen,Kruskal-Wallis,Dunn + Holm
+Destroy Time,3,Tidak normal,Tidak homogen,Kruskal-Wallis,Dunn + Holm
