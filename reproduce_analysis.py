@@ -18,11 +18,21 @@ FOLDERS = [
 ]
 
 SCRIPTS = [
-    "01_descriptive.py",
+    "01_descriptive_bca.py",
     "02_assumption_tests.py",
     "03_inferential_tests.py",
     "04_final_summary.py",
+    "12_combined_figures_bca.py",
 ]
+
+# Protect existing final figures from accidental overwrite.
+final_figures = ROOT / "analysis/publication/final/figures_3x2"
+
+if final_figures.exists():
+    raise FileExistsError(
+        "Final figures already exist. "
+        "Use a fresh repository copy for reproduction."
+    )
 
 for folder in FOLDERS:
     (ROOT / folder).mkdir(
